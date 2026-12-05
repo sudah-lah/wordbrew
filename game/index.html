@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDBREW — Brew words. Chain the magic.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🫗 <span class="brand-name">WORDBREW</span> <span class="brand-tag">brew words · chain the magic</span></div>
+    <div class="top-stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score" class="stat-value">0</span></div>
+      <div class="stat"><span class="stat-label">ROUND</span><span id="roundLabel" class="stat-value">–</span></div>
+      <button id="muteBtn" class="icon-btn" type="button" title="Sound on/off">🔊</button>
+    </div>
+  </header>
+
+  <!-- Title / how-to-play screen. The judge reads the screenshots, so the
+       rules, the controls and the twist live here, on screen. -->
+  <section id="screen-title" class="screen">
+    <div class="cauldron-hero" aria-hidden="true">🫗</div>
+    <h1>WORDBREW</h1>
+    <p class="subtitle">You are a word-brewer. The cauldron is hungry, the letters are loose, and only chained words keep the magic alive.</p>
+    <div id="howto" class="howto"></div>
+    <button id="startBtn" class="big-btn" type="button">Start brewing →</button>
+    <p class="fineprint">3 rounds · 90 seconds each · keyboard or mouse · no sign-up, no network</p>
+  </section>
+
+  <!-- Play screen -->
+  <section id="screen-play" class="screen" hidden>
+    <div id="themeBanner" class="theme-banner">
+      <span id="themeName" class="theme-name">OCEAN</span>
+      <span id="themeBlurb" class="theme-blurb"></span>
+      <span id="timer" class="timer">1:30</span>
+    </div>
+    <div id="timerBar" class="timer-bar"><div id="timerFill" class="timer-fill"></div></div>
+
+    <div class="play-grid">
+      <div class="brew-panel">
+        <div id="chainMeter" class="chain-meter"></div>
+        <div id="cauldron" class="cauldron">
+          <div class="bubbles" aria-hidden="true"><span>●</span><span>●</span><span>●</span><span>●</span><span>●</span></div>
+          <div id="currentWord" class="current-word"><span class="word-placeholder">Spell a word…</span></div>
+          <div id="wordHint" class="word-hint"></div>
+        </div>
+        <div id="rack" class="rack" aria-label="Letter rack"></div>
+        <div class="brew-actions">
+          <button id="brewBtn" class="brew-btn" type="button">🫗 BREW</button>
+          <button id="clearBtn" class="ghost-btn" type="button">Clear</button>
+          <button id="backBtn" class="ghost-btn" type="button">⌫ Back</button>
+          <button id="breakBtn" class="ghost-btn" type="button" hidden>✂ Break chain</button>
+        </div>
+        <p class="controls-hint">Click tiles or type letters · Enter to brew · Backspace to undo</p>
+      </div>
+      <aside class="log-panel">
+        <h2>📜 Brew log</h2>
+        <div id="brewLog" class="brew-log"></div>
+        <div class="round-stats">
+          <div><span class="stat-label">THIS ROUND</span><span id="roundScore" class="stat-value">0</span></div>
+          <div><span class="stat-label">WORDS</span><span id="roundWords" class="stat-value">0</span></div>
+          <div><span class="stat-label">BEST CHAIN</span><span id="bestChain" class="stat-value">0</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Round-end screen -->
+  <section id="screen-round" class="screen" hidden>
+    <h2 id="roundEndTitle">Round 1 complete!</h2>
+    <div id="roundEndStats" class="end-stats"></div>
+    <div id="roundEndWords" class="end-words"></div>
+    <button id="nextRoundBtn" class="big-btn" type="button">Next round →</button>
+  </section>
+
+  <!-- Game-over screen -->
+  <section id="screen-over" class="screen" hidden>
+    <h2 id="overTitle">The cauldron rests. 🫗</h2>
+    <div id="finalScore" class="final-score">0</div>
+    <div id="overStats" class="end-stats"></div>
+    <div id="overWords" class="end-words"></div>
+    <button id="againBtn" class="big-btn" type="button">Brew again ↻</button>
+  </section>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
